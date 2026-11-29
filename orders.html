@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My orders - Pol-eat-heck</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <a class="logo" href="index.html">Pol-eat-heck</a>
+      <nav id="nav"></nav>
+    </header>
+
+    <main>
+      <a class="back" href="account.html">← Manage account</a>
+      <h1>My orders</h1>
+
+      <p id="orders-message" class="message"></p>
+      <p id="orders-empty" class="muted hidden">You have no orders yet.</p>
+
+      <table id="orders-table" class="hidden">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Pickup date</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="orders"></tbody>
+      </table>
+    </main>
+
+    <template id="order-template">
+      <tr>
+        <td class="id"></td>
+        <td class="date"></td>
+        <td>
+          <ul class="lines"></ul>
+        </td>
+        <td class="total"></td>
+        <td><span class="status"></span></td>
+        <td><button class="cancel danger small hidden">Cancel</button></td>
+      </tr>
+    </template>
+
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/orders.js"></script>
+  </body>
+</html>

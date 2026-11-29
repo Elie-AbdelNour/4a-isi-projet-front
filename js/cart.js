@@ -75,7 +75,8 @@ orderForm.addEventListener("submit", async (e) => {
       "Order #" +
         order.id +
         " placed for " +
-        formatDate(order.pickup_date) + ".",
+        formatDate(order.pickup_date) +
+        ". You can follow it in Manage account > My orders.",
       false,
     );
   } catch (err) {

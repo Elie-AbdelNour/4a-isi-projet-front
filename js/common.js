@@ -32,6 +32,34 @@ function hideMessage(element) {
   element.className = "message";
 }
 
+const STATUS_LABELS = {
+  pending: "Pending",
+  picked_up: "Picked up",
+  cancelled: "Cancelled",
+  no_show: "No show",
+};
+
+function orderTotal(order) {
+  return order.lines.reduce(
+    (sum, line) => sum + line.unit_price_cents * line.quantity,
+    0,
+  );
+}
+
+function fillOrderLines(list, order) {
+  for (const line of order.lines) {
+    const li = document.createElement("li");
+    const item = line.menu ? line.menu.name + " (menu)" : line.product.name;
+    li.textContent = line.quantity + " × " + item;
+    list.appendChild(li);
+  }
+}
+
+function fillStatus(element, status) {
+  element.textContent = STATUS_LABELS[status];
+  element.classList.add(status);
+}
+
 function getCart() {
   return JSON.parse(localStorage.getItem("cart") || "[]");
 }
@@ -95,6 +123,7 @@ function renderNav() {
 
   if (currentUser) {
     addNavLink(nav, "Cart (" + cartCount() + ")", "cart.html");
+    addNavLink(nav, "Manage account", "account.html");
 
     const logoutLink = addNavLink(nav, "Log out", "#");
     logoutLink.addEventListener("click", (e) => {
