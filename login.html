@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in - Pol-eat-heck</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <a class="logo" href="index.html">Pol-eat-heck</a>
+      <nav id="nav"></nav>
+    </header>
+
+    <main>
+      <section id="login-panel" class="panel auth">
+        <h2>Log in</h2>
+        <form id="login-form">
+          <label>
+            Username
+            <input
+              type="text"
+              name="username"
+              required
+              autocomplete="username"
+            />
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              name="password"
+              required
+              autocomplete="current-password"
+            />
+          </label>
+          <p id="login-message" class="message"></p>
+          <button type="submit">Log in</button>
+        </form>
+        <p class="switch">
+          No account yet? <a href="#" id="show-signup">Create one</a>
+        </p>
+      </section>
+
+      <section id="signup-panel" class="panel auth hidden">
+        <h2>Create an account</h2>
+        <form id="signup-form">
+          <label>
+            Username
+            <input
+              type="text"
+              name="username"
+              required
+              autocomplete="username"
+            />
+          </label>
+          <p class="muted small">
+            A password will be generated for you. You can change it later.
+          </p>
+          <p id="signup-message" class="message"></p>
+          <button type="submit">Create account</button>
+        </form>
+
+        <div id="signup-done" class="hidden">
+          <p>
+            Your account is created. Here is your password,
+            <strong>write it down</strong>, it will not be shown again:
+          </p>
+          <p id="new-password" class="password-box"></p>
+          <a class="button" href="index.html">Continue</a>
+        </div>
+        <p id="signup-switch" class="switch">
+          Already have an account? <a href="#" id="show-login">Log in</a>
+        </p>
+      </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

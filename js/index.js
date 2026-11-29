@@ -68,6 +68,7 @@ async function loadClosures() {
 
 async function init() {
   loadClosures();
+  await loadUser();
 
   const menus = await api("GET", "/menus");
   menus.forEach(renderMenu);
