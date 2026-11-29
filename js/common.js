@@ -124,6 +124,9 @@ function renderNav() {
   if (currentUser) {
     addNavLink(nav, "Cart (" + cartCount() + ")", "cart.html");
     addNavLink(nav, "Manage account", "account.html");
+    if (currentUser.role == "admin") {
+      addNavLink(nav, "Admin", "admin-products.html");
+    }
 
     const logoutLink = addNavLink(nav, "Log out", "#");
     logoutLink.addEventListener("click", (e) => {
@@ -145,6 +148,15 @@ async function requireUser() {
   const user = await loadUser();
   if (!user) {
     location.href = "login.html";
+  }
+  return user;
+}
+
+async function requireAdmin() {
+  const user = await loadUser();
+  if (!user || user.role != "admin") {
+    location.href = "index.html";
+    return null;
   }
   return user;
 }

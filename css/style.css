@@ -177,6 +177,13 @@ td input.quantity {
     width: 70px;
 }
 
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
 .status {
     display: inline-block;
     padding: 2px 8px;
@@ -230,6 +237,40 @@ form.panel {
     margin-bottom: 24px;
 }
 
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 24px;
+    padding: 4px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.admin-nav a {
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.admin-nav a:hover {
+    background: var(--bg);
+}
+
+.admin-nav a.active {
+    color: #fff;
+    background: var(--accent);
+    text-decoration: none;
+}
+
 form {
     display: flex;
     flex-direction: column;
@@ -241,6 +282,12 @@ label {
     flex-direction: column;
     gap: 4px;
     font-size: 0.95rem;
+}
+
+label.checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
 }
 
 input {
@@ -278,6 +325,16 @@ button:hover,
 button:disabled {
     opacity: 0.5;
     cursor: default;
+}
+
+button.secondary {
+    color: var(--text);
+    background: #fff;
+    border-color: var(--border);
+}
+
+button.secondary:hover {
+    background: var(--bg);
 }
 
 button.danger {
