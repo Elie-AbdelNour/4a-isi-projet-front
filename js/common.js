@@ -32,6 +32,40 @@ function hideMessage(element) {
   element.className = "message";
 }
 
+function getCart() {
+  return JSON.parse(localStorage.getItem("cart") || "[]");
+}
+
+function saveCart(cart) {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderNav();
+}
+
+function addToCart(type, item) {
+  const cart = getCart();
+  const line = cart.find((l) => l.type == type && l.id == item.id);
+  if (line) {
+    line.quantity++;
+  } else {
+    cart.push({
+      type,
+      id: item.id,
+      name: item.name,
+      price_cents: item.price_cents,
+      quantity: 1,
+    });
+  }
+  saveCart(cart);
+}
+
+function cartCount() {
+  let count = 0;
+  for (const line of getCart()) {
+    count += line.quantity;
+  }
+  return count;
+}
+
 async function loadUser() {
   try {
     currentUser = await api("GET", "/me");
@@ -60,6 +94,7 @@ function renderNav() {
   addNavLink(nav, "Menu", "index.html");
 
   if (currentUser) {
+    addNavLink(nav, "Cart (" + cartCount() + ")", "cart.html");
 
     const logoutLink = addNavLink(nav, "Log out", "#");
     logoutLink.addEventListener("click", (e) => {
@@ -73,5 +108,14 @@ function renderNav() {
 
 async function logout() {
   await api("POST", "/logout");
+  localStorage.removeItem("cart");
   location.href = "index.html";
+}
+
+async function requireUser() {
+  const user = await loadUser();
+  if (!user) {
+    location.href = "login.html";
+  }
+  return user;
 }

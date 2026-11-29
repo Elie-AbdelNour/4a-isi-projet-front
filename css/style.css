@@ -118,6 +118,37 @@ main {
     white-space: nowrap;
 }
 
+.card .add {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+thead th {
+    background: #fafaf7;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+td input.quantity {
+    width: 70px;
+}
+
 .auth {
     max-width: 400px;
     margin: 48px auto 0;
@@ -138,6 +169,15 @@ main {
 
 .panel h2 {
     margin-top: 0;
+}
+
+.narrow {
+    max-width: 400px;
+    margin-top: 24px;
+}
+
+form.panel {
+    margin-bottom: 24px;
 }
 
 form {
@@ -183,6 +223,26 @@ button,
 button:hover,
 .button:hover {
     background: var(--accent-dark);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+button.danger {
+    color: var(--danger);
+    background: #fff;
+    border-color: var(--danger);
+}
+
+button.danger:hover {
+    background: #fdecea;
+}
+
+button.small {
+    padding: 4px 10px;
+    font-size: 0.9rem;
 }
 
 .password-box {

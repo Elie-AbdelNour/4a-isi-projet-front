@@ -17,6 +17,20 @@ function availabilityText(menu) {
   return "Available: " + ranges.join(", ");
 }
 
+function setupAddButton(card, type, item, canOrder) {
+  if (!currentUser) {
+    return;
+  }
+  const button = card.querySelector(".add");
+  button.classList.remove("hidden");
+  button.disabled = !canOrder;
+  button.addEventListener("click", () => {
+    addToCart(type, item);
+    button.textContent = "Added!";
+    setTimeout(() => (button.textContent = "Add to cart"), 1000);
+  });
+}
+
 function renderMenu(menu) {
   const card = cloneTemplate("menu-template");
   card.querySelector(".name").textContent = menu.name;
@@ -31,6 +45,7 @@ function renderMenu(menu) {
   }
 
   card.querySelector(".availability").textContent = availabilityText(menu);
+  setupAddButton(card, "menu", menu, upcomingAvailabilities(menu).length > 0);
   document.getElementById("menus").appendChild(card);
 }
 
@@ -49,6 +64,7 @@ function renderProduct(product) {
     stock.classList.add("error-text");
   }
 
+  setupAddButton(card, "product", product, available);
   document.getElementById("products").appendChild(card);
 }
 
@@ -68,7 +84,11 @@ async function loadClosures() {
 
 async function init() {
   loadClosures();
+
   await loadUser();
+  document
+    .getElementById("guest-notice")
+    .classList.toggle("hidden", currentUser != null);
 
   const menus = await api("GET", "/menus");
   menus.forEach(renderMenu);
