@@ -16,11 +16,28 @@
     </header>
 
     <main>
+      <p id="closures" class="notice hidden"></p>
+
+      <h1>Menus</h1>
+      <p id="menus-empty" class="muted hidden">No menus for now.</p>
+      <div id="menus" class="grid"></div>
 
       <h1>Products</h1>
       <p id="products-empty" class="muted hidden">No products for now.</p>
       <div id="products" class="grid"></div>
     </main>
+
+    <template id="menu-template">
+      <div class="card">
+        <div class="card-title">
+          <h3 class="name"></h3>
+          <span class="price"></span>
+        </div>
+        <p class="description muted"></p>
+        <ul class="items"></ul>
+        <p class="availability small"></p>
+      </div>
+    </template>
 
     <template id="product-template">
       <div class="card">

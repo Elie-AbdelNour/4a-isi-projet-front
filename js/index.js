@@ -1,3 +1,39 @@
+function upcomingAvailabilities(menu) {
+  const today = todayString();
+  return menu.availabilities.filter((a) => a.end_date >= today);
+}
+
+function availabilityText(menu) {
+  const upcoming = upcomingAvailabilities(menu);
+  if (!upcoming.length) {
+    return "Not available at the moment";
+  }
+  const ranges = upcoming.map((a) => {
+    if (a.start_date == a.end_date) {
+      return formatDate(a.start_date);
+    }
+    return formatDate(a.start_date) + " to " + formatDate(a.end_date);
+  });
+  return "Available: " + ranges.join(", ");
+}
+
+function renderMenu(menu) {
+  const card = cloneTemplate("menu-template");
+  card.querySelector(".name").textContent = menu.name;
+  card.querySelector(".price").textContent = formatPrice(menu.price_cents);
+  card.querySelector(".description").textContent = menu.description || "";
+
+  const list = card.querySelector(".items");
+  for (const item of menu.items) {
+    const li = document.createElement("li");
+    li.textContent = item.quantity + " × " + item.product.name;
+    list.appendChild(li);
+  }
+
+  card.querySelector(".availability").textContent = availabilityText(menu);
+  document.getElementById("menus").appendChild(card);
+}
+
 function renderProduct(product) {
   const card = cloneTemplate("product-template");
   card.querySelector(".name").textContent = product.name;
@@ -16,7 +52,29 @@ function renderProduct(product) {
   document.getElementById("products").appendChild(card);
 }
 
+async function loadClosures() {
+  const closures = await api("GET", "/closures");
+  const upcoming = closures.filter((c) => c.day >= todayString());
+  if (!upcoming.length) {
+    return;
+  }
+  const days = upcoming.map(
+    (c) => formatDate(c.day) + (c.reason ? " (" + c.reason + ")" : ""),
+  );
+  const element = document.getElementById("closures");
+  element.textContent = "Closed on: " + days.join(", ");
+  element.classList.remove("hidden");
+}
+
 async function init() {
+  loadClosures();
+
+  const menus = await api("GET", "/menus");
+  menus.forEach(renderMenu);
+  document
+    .getElementById("menus-empty")
+    .classList.toggle("hidden", menus.length > 0);
+
   const products = await api("GET", "/products");
   products.forEach(renderProduct);
   document

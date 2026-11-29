@@ -91,8 +91,13 @@ main {
     border-radius: 6px;
 }
 
-.card p {
+.card p,
+.card ul {
     margin: 0;
+}
+
+.card ul {
+    padding-left: 20px;
 }
 
 .card-title {
@@ -121,4 +126,11 @@ main {
 
 .hidden {
     display: none !important;
+}
+
+.notice {
+    padding: 10px 14px;
+    background: #fff6e0;
+    border: 1px solid #ecd9a6;
+    border-radius: 6px;
 }
