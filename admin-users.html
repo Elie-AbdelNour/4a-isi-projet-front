@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users - Admin - Pol-eat-heck</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <a class="logo" href="index.html">Pol-eat-heck</a>
+      <nav id="nav"></nav>
+    </header>
+
+    <main>
+      <nav class="admin-nav">
+        <a href="admin-orders.html">Orders</a>
+        <a href="admin-products.html">Products</a>
+        <a href="admin-menus.html">Menus</a>
+        <a href="admin-closures.html">Closure days</a>
+        <a href="admin-users.html" class="active">Users</a>
+      </nav>
+
+      <h1>Users</h1>
+      <p class="muted">A blocked user can't log in or order anymore.</p>
+
+      <p id="message" class="message"></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Missed orders</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="users"></tbody>
+      </table>
+    </main>
+
+    <template id="user-template">
+      <tr>
+        <td class="id"></td>
+        <td class="username-cell"></td>
+        <td class="role"></td>
+        <td class="no-shows"></td>
+        <td class="blocked"></td>
+        <td><button class="toggle small hidden"></button></td>
+      </tr>
+    </template>
+
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/admin-users.js"></script>
+  </body>
+</html>
