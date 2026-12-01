@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders - Admin - Pol-eat-heck</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <a class="logo" href="index.html">Pol-eat-heck</a>
+      <nav id="nav"></nav>
+    </header>
+
+    <main>
+      <nav class="admin-nav">
+        <a href="admin-orders.html" class="active">Orders</a>
+        <a href="admin-products.html">Products</a>
+        <a href="admin-menus.html">Menus</a>
+        <a href="admin-closures.html">Closure days</a>
+      </nav>
+
+      <h1>Orders</h1>
+
+      <form id="filter-form" class="panel inline-form">
+        <label>
+          Pickup date
+          <input type="date" name="pickup_date" />
+        </label>
+        <button type="submit" class="secondary">Filter</button>
+        <button type="button" id="today" class="secondary">Today</button>
+        <button type="button" id="all" class="secondary">All dates</button>
+      </form>
+
+      <p id="message" class="message"></p>
+      <p id="orders-empty" class="muted hidden">No orders.</p>
+
+      <table id="orders-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Customer</th>
+            <th>Pickup date</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="orders"></tbody>
+      </table>
+    </main>
+
+    <template id="order-template">
+      <tr>
+        <td class="id"></td>
+        <td class="customer"></td>
+        <td class="date"></td>
+        <td>
+          <ul class="lines"></ul>
+        </td>
+        <td class="total"></td>
+        <td><span class="status"></span></td>
+        <td>
+          <div class="actions hidden">
+            <button class="picked-up small">Picked up</button>
+            <button class="no-show secondary small">No show</button>
+            <button class="cancel danger small">Cancel</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/admin-orders.js"></script>
+  </body>
+</html>

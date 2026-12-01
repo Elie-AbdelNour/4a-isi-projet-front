@@ -125,7 +125,7 @@ function renderNav() {
     addNavLink(nav, "Cart (" + cartCount() + ")", "cart.html");
     addNavLink(nav, "Manage account", "account.html");
     if (currentUser.role == "admin") {
-      addNavLink(nav, "Admin", "admin-products.html");
+      addNavLink(nav, "Admin", "admin-orders.html");
     }
 
     const logoutLink = addNavLink(nav, "Log out", "#");
