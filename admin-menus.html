@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menus - Admin - Pol-eat-heck</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <a class="logo" href="index.html">Pol-eat-heck</a>
+      <nav id="nav"></nav>
+    </header>
+
+    <main>
+      <nav class="admin-nav">
+        <a href="admin-products.html">Products</a>
+        <a href="admin-menus.html" class="active">Menus</a>
+        <a href="admin-closures.html">Closure days</a>
+      </nav>
+
+      <h1>Menus</h1>
+
+      <form id="menu-form" class="panel">
+        <h2 id="form-title">New menu</h2>
+        <div class="form-row">
+          <label>
+            Name
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Price (€)
+            <input type="number" name="price" min="0" step="0.01" required />
+          </label>
+        </div>
+        <label>
+          Description
+          <input type="text" name="description" />
+        </label>
+        <fieldset>
+          <legend>Products in the menu</legend>
+          <div id="product-choices" class="choices"></div>
+        </fieldset>
+        <p id="form-message" class="message"></p>
+        <div class="actions">
+          <button type="submit">Save</button>
+          <button type="button" id="cancel-edit" class="secondary hidden">
+            Cancel
+          </button>
+        </div>
+      </form>
+
+      <p id="page-message" class="message"></p>
+      <p id="menus-empty" class="muted hidden">No menus yet.</p>
+      <div id="menus" class="list"></div>
+    </main>
+
+    <template id="choice-template">
+      <div class="choice">
+        <label class="checkbox">
+          <input type="checkbox" class="selected" />
+          <span class="name"></span>
+        </label>
+        <input type="number" class="quantity" min="1" value="1" />
+      </div>
+    </template>
+
+    <template id="menu-template">
+      <section class="panel">
+        <div class="card-title">
+          <div>
+            <h3 class="name"></h3>
+            <p class="description muted small"></p>
+          </div>
+          <div class="actions">
+            <span class="price"></span>
+            <button class="edit secondary small">Edit</button>
+            <button class="delete danger small">Delete</button>
+          </div>
+        </div>
+        <ul class="items"></ul>
+
+        <h4>Availability</h4>
+        <p class="no-availability muted small">
+          Not available on any day yet, users can't order it.
+        </p>
+        <ul class="availabilities"></ul>
+        <form class="availability-form inline-form">
+          <label>
+            From
+            <input type="date" name="start_date" required />
+          </label>
+          <label>
+            To
+            <input type="date" name="end_date" required />
+          </label>
+          <button type="button" class="one-day secondary small">1 day</button>
+          <button type="button" class="one-week secondary small">1 week</button>
+          <button type="submit" class="small">Add</button>
+        </form>
+      </section>
+    </template>
+
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/admin-menus.js"></script>
+  </body>
+</html>
