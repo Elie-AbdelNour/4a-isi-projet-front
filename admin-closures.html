@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Closure days - Admin - Pol-eat-heck</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <a class="logo" href="index.html">Pol-eat-heck</a>
+      <nav id="nav"></nav>
+    </header>
+
+    <main>
+      <nav class="admin-nav">
+        <a href="admin-products.html">Products</a>
+        <a href="admin-closures.html" class="active">Closure days</a>
+      </nav>
+
+      <h1>Closure days</h1>
+      <p class="muted">Nobody can order for pickup on these days.</p>
+
+      <form id="closure-form" class="panel inline-form">
+        <label>
+          Day
+          <input type="date" name="day" required />
+        </label>
+        <label>
+          Reason
+          <input type="text" name="reason" placeholder="optional" />
+        </label>
+        <button type="submit">Add</button>
+      </form>
+
+      <p id="message" class="message"></p>
+      <p id="closures-empty" class="muted hidden">No closure days.</p>
+
+      <table id="closures-table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Reason</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="closures"></tbody>
+      </table>
+    </main>
+
+    <template id="closure-template">
+      <tr>
+        <td class="day"></td>
+        <td class="reason"></td>
+        <td><button class="delete danger small">Delete</button></td>
+      </tr>
+    </template>
+
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/admin-closures.js"></script>
+  </body>
+</html>
